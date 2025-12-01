@@ -223,8 +223,7 @@ export default function ScholarlyInsight() {
         ? `all:${encodeURIComponent(searchQuery)}`
         : `${categoryMap[searchCategory]}:${encodeURIComponent(searchQuery)}`;
       
-      const url = `https://export.arxiv.org/api/query?search_query=${searchParam}&start=0&max_results=20`;
-      
+      const url = `/api/arxiv?search_query=${searchParam}&start=0&max_results=20`; 
       console.log('Fetching from URL:', url);
       
       const response = await fetch(url);
