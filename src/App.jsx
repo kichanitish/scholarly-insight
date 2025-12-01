@@ -57,6 +57,18 @@ export default function ScholarlyInsight() {
     }
   }, [selectedArticle]);
 
+  useEffect(() => {
+    if (user) {
+      setSearchQuery('');
+      setSearchCategory('all');
+      setArticles([]);
+      setSelectedArticle(null);
+      setNewComment('');
+      setComments([]);
+      setView('search');
+    }
+  }, [user?.id]);
+
   const checkUser = async () => {
     try {
       const { data: { user }, error } = await supabase.auth.getUser();
@@ -201,6 +213,12 @@ export default function ScholarlyInsight() {
     await supabase.auth.signOut();
     setUser(null);
     setView('search');
+    setSearchQuery('');
+    setSearchCategory('all');
+    setArticles([]);
+    setSelectedArticle(null);
+    setNewComment('');
+    setComments([]);
   };
 
   const searchArxiv = async () => {
